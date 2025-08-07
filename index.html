@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Shopping System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .product-list {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border: 1px solid #ddd;
+      text-align: center;
+      width: 150px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+      background: #28a745;
+      color: white;
+      border: none;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    #cart {
+      background: white;
+      padding: 15px;
+      margin-top: 20px;
+      width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #ccc;
+    }
+
+    #checkout {
+      text-align: center;
+      margin-top: 30px;
+      background: #fff;
+      padding: 20px;
+      width: 400px;
+      margin: 30px auto;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Online Shopping System</h1>
+
+  <section id="products">
+    <h2>Products</h2>
+    <div class="product-list">
+      <div class="product">
+        <h3>Product 1</h3>
+        <p>₹100</p>
+        <button onclick="addToCart('Product 1', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <h3>Product 2</h3>
+        <p>₹200</p>
+        <button onclick="addToCart('Product 2', 200)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <h3>Product 3</h3>
+        <p>₹150</p>
+        <button onclick="addToCart('Product 3', 150)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart">
+    <h2>Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <section id="checkout" style="display:none;">
+    <h2>Checkout</h2>
+    <p>Thank you for your purchase!</p>
+  </section>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      cartItems.innerHTML = "";
+
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ₹${item.price}`;
+        cartItems.appendChild(li);
+      });
+
+      document.getElementById("total").textContent = total;
+    }
+
+    function checkout() {
+      document.getElementById("products").style.display = "none";
+      document.getElementById("cart").style.display = "none";
+      document.getElementById("checkout").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
